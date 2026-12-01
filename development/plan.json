@@ -1,0 +1,2708 @@
+[
+ {
+  "id": "t-py-restore",
+  "milestone": "0.4.10",
+  "description": "Backup/restore regression group",
+  "kind": "test",
+  "depends": [],
+  "governance_level": "L1",
+  "role": "test",
+  "priority": 1,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_backup_restore.py",
+     "tests/test_v0410_restore.py",
+     "tests/test_v046_restore.py"
+    ],
+    "min_tests": 29
+   }
+  ],
+  "tests": [
+   "tests/test_backup_restore.py",
+   "tests/test_v0410_restore.py",
+   "tests/test_v046_restore.py"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "t-py-client",
+  "milestone": "0.4.10",
+  "description": "Client gateway regression group",
+  "kind": "test",
+  "depends": [],
+  "governance_level": "L1",
+  "role": "test",
+  "priority": 1,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v043.py",
+     "tests/test_v046_client.py"
+    ],
+    "min_tests": 16
+   }
+  ],
+  "tests": [
+   "tests/test_v043.py",
+   "tests/test_v046_client.py"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "t-py-dist",
+  "milestone": "0.4.10",
+  "description": "Distributed/sync regression group",
+  "kind": "test",
+  "depends": [],
+  "governance_level": "L1",
+  "role": "test",
+  "priority": 1,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v030.py",
+     "tests/test_v031.py",
+     "tests/test_v0311.py",
+     "tests/test_v032.py",
+     "tests/test_v042.py",
+     "tests/test_v044.py"
+    ],
+    "min_tests": 33
+   }
+  ],
+  "tests": [
+   "tests/test_v030.py",
+   "tests/test_v031.py",
+   "tests/test_v0311.py",
+   "tests/test_v032.py",
+   "tests/test_v042.py",
+   "tests/test_v044.py"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "t-py-core",
+  "milestone": "0.4.10",
+  "description": "Core regression group (everything else)",
+  "kind": "test",
+  "depends": [],
+  "governance_level": "L1",
+  "role": "test",
+  "priority": 1,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 1500,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_api.py",
+     "tests/test_audit.py",
+     "tests/test_concurrency_and_cli.py",
+     "tests/test_db_and_migrations.py",
+     "tests/test_decisions.py",
+     "tests/test_export.py",
+     "tests/test_memory.py",
+     "tests/test_permissions.py",
+     "tests/test_platform_and_config.py",
+     "tests/test_v011.py",
+     "tests/test_v012.py",
+     "tests/test_v0121.py",
+     "tests/test_v0122.py",
+     "tests/test_v013_ui.py",
+     "tests/test_v020_ai.py",
+     "tests/test_v021.py",
+     "tests/test_v022.py",
+     "tests/test_v023.py",
+     "tests/test_v033.py",
+     "tests/test_v034.py",
+     "tests/test_v040.py",
+     "tests/test_v041.py",
+     "tests/test_v045.py",
+     "tests/test_v046_keystore.py",
+     "tests/test_v047.py",
+     "tests/test_v048.py"
+    ],
+    "min_tests": 271
+   }
+  ],
+  "tests": [
+   "tests/test_api.py",
+   "tests/test_audit.py",
+   "tests/test_concurrency_and_cli.py",
+   "tests/test_db_and_migrations.py",
+   "tests/test_decisions.py",
+   "tests/test_export.py",
+   "tests/test_memory.py",
+   "tests/test_permissions.py",
+   "tests/test_platform_and_config.py",
+   "tests/test_v011.py",
+   "tests/test_v012.py",
+   "tests/test_v0121.py",
+   "tests/test_v0122.py",
+   "tests/test_v013_ui.py",
+   "tests/test_v020_ai.py",
+   "tests/test_v021.py",
+   "tests/test_v022.py",
+   "tests/test_v023.py",
+   "tests/test_v033.py",
+   "tests/test_v034.py",
+   "tests/test_v040.py",
+   "tests/test_v041.py",
+   "tests/test_v045.py",
+   "tests/test_v046_keystore.py",
+   "tests/test_v047.py",
+   "tests/test_v048.py"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "t-js",
+  "milestone": "0.4.10",
+  "description": "Node frontend tests",
+  "kind": "test",
+  "depends": [],
+  "governance_level": "L1",
+  "role": "test",
+  "priority": 1,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "node",
+    "paths": [
+     "tests/frontend/pi.test.mjs",
+     "tests/frontend/sync.test.mjs",
+     "tests/frontend/ui.test.mjs"
+    ],
+    "min_tests": 23
+   }
+  ],
+  "tests": [
+   "tests/frontend/pi.test.mjs",
+   "tests/frontend/sync.test.mjs",
+   "tests/frontend/ui.test.mjs"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "node"
+  ]
+ },
+ {
+  "id": "t-orch",
+  "milestone": "0.4.10",
+  "description": "Orchestrator + governance tests",
+  "kind": "test",
+  "depends": [],
+  "governance_level": "L1",
+  "role": "governance",
+  "priority": 1,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "development/tests"
+    ],
+    "min_tests": 118
+   }
+  ],
+  "tests": [
+   "development/tests"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "t-e2e-ui",
+  "milestone": "0.4.10",
+  "description": "Real-browser e2e: UI (>= 68 checks)",
+  "kind": "test",
+  "depends": [],
+  "governance_level": "L1",
+  "role": "test",
+  "priority": 2,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "tests/browser/run_suite.py",
+     "ui",
+     "docs/logs/e2e-ui"
+    ],
+    "timeout_s": 900
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "browser_e2e"
+  ]
+ },
+ {
+  "id": "t-e2e-ui040",
+  "milestone": "0.4.10",
+  "description": "Real-browser e2e: UI 0.4 workflows (>= 72 checks)",
+  "kind": "test",
+  "depends": [],
+  "governance_level": "L1",
+  "role": "test",
+  "priority": 2,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "tests/browser/run_suite.py",
+     "ui040",
+     "docs/logs/e2e-ui040"
+    ],
+    "timeout_s": 900
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "browser_e2e"
+  ]
+ },
+ {
+  "id": "t-e2e-client",
+  "milestone": "0.4.10",
+  "description": "Real-browser e2e: Web Crypto client gateway (>= 25 checks)",
+  "kind": "test",
+  "depends": [],
+  "governance_level": "L1",
+  "role": "test",
+  "priority": 2,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "tests/browser/run_suite.py",
+     "client",
+     "docs/logs/e2e-client"
+    ],
+    "timeout_s": 900
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "browser_e2e"
+  ]
+ },
+ {
+  "id": "t-e2e-sync",
+  "milestone": "0.4.10",
+  "description": "Real-browser e2e: Sync GUI (>= 17 checks)",
+  "kind": "test",
+  "depends": [],
+  "governance_level": "L1",
+  "role": "test",
+  "priority": 2,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "tests/browser/run_suite.py",
+     "sync",
+     "docs/logs/e2e-sync"
+    ],
+    "timeout_s": 900
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "browser_e2e"
+  ]
+ },
+ {
+  "id": "sec-audit-0500",
+  "milestone": "0.5.0",
+  "description": "Independent audit of 0.4.10 findings: none CRITICAL; documented in SECURITY_FINDINGS",
+  "kind": "engineering",
+  "depends": [
+   "t-py-restore",
+   "t-py-client"
+  ],
+  "governance_level": "L2",
+  "role": "audit",
+  "priority": 10,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "file_exists",
+    "path": "docs/SECURITY_FINDINGS_0410.md"
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "restore-logging-audit",
+  "milestone": "0.5.0",
+  "description": "Prove restore/backup logs and audit rows never contain token material; add regression test",
+  "kind": "engineering",
+  "depends": [
+   "t-py-restore"
+  ],
+  "governance_level": "L2",
+  "role": "audit",
+  "priority": 10,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v050_restore_logging.py"
+    ],
+    "min_tests": 2
+   }
+  ],
+  "tests": [
+   "tests/test_v050_restore_logging.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v0410_restore.py"
+    ],
+    "min_tests": 4
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "sec-high-closed",
+  "milestone": "0.5.0",
+  "description": "All HIGH findings fixed, or accepted by a human (L3 attestation file)",
+  "kind": "engineering",
+  "depends": [
+   "cipher-backup"
+  ],
+  "governance_level": "L3",
+  "role": "governance",
+  "priority": 40,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "file_exists",
+    "path": "docs/HIGH_FINDINGS_CLOSED.md"
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "human_attestation"
+  ]
+ },
+ {
+  "id": "cipher-adapter",
+  "milestone": "0.5.0",
+  "description": "SQLCipher storage adapter, fail-closed when cipher missing (never custom crypto)",
+  "kind": "engineering",
+  "depends": [
+   "t-py-core"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 20,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v050_sqlcipher.py"
+    ],
+    "min_tests": 6
+   }
+  ],
+  "tests": [
+   "tests/test_v050_sqlcipher.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v047.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "sqlcipher"
+  ]
+ },
+ {
+  "id": "cipher-migration",
+  "milestone": "0.5.0",
+  "description": "Plain->encrypted DB migration with verified rollback",
+  "kind": "engineering",
+  "depends": [
+   "cipher-adapter"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 21,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v050_sqlcipher_migration.py"
+    ],
+    "min_tests": 5
+   }
+  ],
+  "tests": [
+   "tests/test_v050_sqlcipher_migration.py"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "sqlcipher"
+  ]
+ },
+ {
+  "id": "cipher-rotation",
+  "milestone": "0.5.0",
+  "description": "Database key rotation",
+  "kind": "engineering",
+  "depends": [
+   "cipher-adapter"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 21,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v050_sqlcipher_rotation.py"
+    ],
+    "min_tests": 4
+   }
+  ],
+  "tests": [
+   "tests/test_v050_sqlcipher_rotation.py"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "sqlcipher"
+  ]
+ },
+ {
+  "id": "cipher-backup",
+  "milestone": "0.5.0",
+  "description": "Backup/restore of encrypted DB incl. crash injection and wrong-key behaviour",
+  "kind": "engineering",
+  "depends": [
+   "cipher-migration",
+   "cipher-rotation"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 22,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v050_sqlcipher_backup.py"
+    ],
+    "min_tests": 6
+   }
+  ],
+  "tests": [
+   "tests/test_v050_sqlcipher_backup.py"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "sqlcipher"
+  ]
+ },
+ {
+  "id": "keystore-linux",
+  "milestone": "0.5.0",
+  "description": "Native keystore adapter (linux); no silent downgrade, honest capability report, physical validation on linux",
+  "kind": "engineering",
+  "depends": [
+   "cipher-adapter"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 25,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v050_keystore_linux.py"
+    ],
+    "min_tests": 5
+   }
+  ],
+  "tests": [
+   "tests/test_v050_keystore_linux.py"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "linux_host",
+   "native_keystore"
+  ]
+ },
+ {
+  "id": "keystore-windows",
+  "milestone": "0.5.0",
+  "description": "Native keystore adapter (windows); no silent downgrade, honest capability report, physical validation on windows",
+  "kind": "engineering",
+  "depends": [
+   "cipher-adapter"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 25,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v050_keystore_windows.py"
+    ],
+    "min_tests": 5
+   }
+  ],
+  "tests": [
+   "tests/test_v050_keystore_windows.py"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "windows_host",
+   "native_keystore"
+  ]
+ },
+ {
+  "id": "keystore-macos",
+  "milestone": "0.5.0",
+  "description": "Native keystore adapter (macos); no silent downgrade, honest capability report, physical validation on macos",
+  "kind": "engineering",
+  "depends": [
+   "cipher-adapter"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 25,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v050_keystore_macos.py"
+    ],
+    "min_tests": 5
+   }
+  ],
+  "tests": [
+   "tests/test_v050_keystore_macos.py"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "macos_host",
+   "native_keystore"
+  ]
+ },
+ {
+  "id": "lockfile-hashes",
+  "milestone": "0.5.0",
+  "description": "Hash-pinned runtime lockfile + vulnerability scan",
+  "kind": "engineering",
+  "depends": [
+   "t-py-core"
+  ],
+  "governance_level": "L3",
+  "role": "software_engineering",
+  "priority": 30,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "file_exists",
+    "path": "requirements-runtime.lock"
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "package_network"
+  ]
+ },
+ {
+  "id": "real-fastapi-regression",
+  "milestone": "0.5.0",
+  "description": "Complete Python regression on REAL FastAPI (evidence must carry fastapi_mode=real)",
+  "kind": "test",
+  "depends": [
+   "t-py-core"
+  ],
+  "governance_level": "L1",
+  "role": "test",
+  "priority": 5,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 1800,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests"
+    ],
+    "min_tests": 340,
+    "requires_env": [
+     "fastapi_real"
+    ]
+   }
+  ],
+  "tests": [
+   "tests"
+  ],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "fastapi_real"
+  ]
+ },
+ {
+  "id": "docker-build",
+  "milestone": "0.5.0",
+  "description": "Docker image builds (non-root, healthcheck, persistent volume)",
+  "kind": "engineering",
+  "depends": [
+   "t-py-core"
+  ],
+  "governance_level": "L1",
+  "role": "software_engineering",
+  "priority": 30,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/docker_build.py"
+    ],
+    "timeout_s": 900
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "docker_daemon"
+  ]
+ },
+ {
+  "id": "docker-smoke",
+  "milestone": "0.5.0",
+  "description": "Container smoke test: capabilities, init, health, no full-admin exposure",
+  "kind": "engineering",
+  "depends": [
+   "docker-build"
+  ],
+  "governance_level": "L1",
+  "role": "software_engineering",
+  "priority": 31,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/docker_smoke.py"
+    ],
+    "timeout_s": 600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "docker_daemon"
+  ]
+ },
+ {
+  "id": "ci-remote-matrix",
+  "milestone": "0.5.0",
+  "description": "Remote multi-OS CI results (human-attested; software cannot produce them)",
+  "kind": "engineering",
+  "depends": [
+   "docker-smoke"
+  ],
+  "governance_level": "L3",
+  "role": "governance",
+  "priority": 35,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "file_exists",
+    "path": "docs/CI_MATRIX_RESULTS.md"
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "ci_remote",
+   "multi_platform"
+  ]
+ },
+ {
+  "id": "platform-docs",
+  "milestone": "0.5.0",
+  "description": "Platform matrix doc separating supported/implemented/auto-tested/physically validated",
+  "kind": "engineering",
+  "depends": [
+   "t-py-core"
+  ],
+  "governance_level": "L1",
+  "role": "research",
+  "priority": 15,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "file_exists",
+    "path": "docs/PLATFORM_MATRIX_0410.md"
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "gate-0.5.0",
+  "milestone": "0.5.0",
+  "description": "Release gate for 0.5.0 (local release eligibility only)",
+  "kind": "gate",
+  "depends": [
+   "sec-audit-0500",
+   "restore-logging-audit",
+   "sec-high-closed",
+   "cipher-backup",
+   "keystore-linux",
+   "keystore-windows",
+   "keystore-macos",
+   "t-py-restore",
+   "t-py-client",
+   "t-py-dist",
+   "t-py-core",
+   "real-fastapi-regression",
+   "t-js",
+   "t-e2e-ui",
+   "t-e2e-client",
+   "t-e2e-sync",
+   "t-orch",
+   "lockfile-hashes",
+   "platform-docs",
+   "docker-build",
+   "docker-smoke",
+   "ci-remote-matrix"
+  ],
+  "governance_level": "L1",
+  "role": "gate",
+  "priority": 90,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [],
+  "gate": "0.5.0"
+ },
+ {
+  "id": "memory-v2",
+  "milestone": "0.6.0",
+  "description": "Memory model v2: provenance, versions, expiry",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.5.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 60,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v060_memory_v2.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v060_memory_v2.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "knowledge-mgmt",
+  "milestone": "0.6.0",
+  "description": "Knowledge management: collections, notes, source links",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.5.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 61,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v060_knowledge_mgmt.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v060_knowledge_mgmt.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "context-mgmt",
+  "milestone": "0.6.0",
+  "description": "Context assembly with budgets and privacy filters",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.5.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 62,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v060_context_mgmt.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v060_context_mgmt.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "semantic-search",
+  "milestone": "0.6.0",
+  "description": "Local semantic search (no external embedding service)",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.5.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 63,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v060_semantic_search.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v060_semantic_search.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "source-tracking",
+  "milestone": "0.6.0",
+  "description": "Source tracking and citation integrity",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.5.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 64,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v060_source_tracking.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v060_source_tracking.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "decision-intel",
+  "milestone": "0.6.0",
+  "description": "Decision intelligence: options, evidence, review dates",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.5.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 65,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v060_decision_intel.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v060_decision_intel.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "projects-tasks-v2",
+  "milestone": "0.6.0",
+  "description": "Projects and tasks v2 with dependency views",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.5.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 66,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v060_projects_tasks_v2.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v060_projects_tasks_v2.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "multi-ai-collab",
+  "milestone": "0.6.0",
+  "description": "Multi-AI collaboration records and roles",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.5.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 67,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v060_multi_ai_collab.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v060_multi_ai_collab.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "gate-0.6.0",
+  "milestone": "0.6.0",
+  "description": "Release gate for 0.6.0",
+  "kind": "gate",
+  "depends": [
+   "memory-v2",
+   "knowledge-mgmt",
+   "context-mgmt",
+   "semantic-search",
+   "source-tracking",
+   "decision-intel",
+   "projects-tasks-v2",
+   "multi-ai-collab"
+  ],
+  "governance_level": "L1",
+  "role": "gate",
+  "priority": 95,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [],
+  "gate": "0.6.0"
+ },
+ {
+  "id": "task-automation",
+  "milestone": "0.7.0",
+  "description": "Task automation",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.6.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 70,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v070_task_automation.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v070_task_automation.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "scheduler",
+  "milestone": "0.7.0",
+  "description": "Scheduling",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.6.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 71,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v070_scheduler.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v070_scheduler.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "event-driven",
+  "milestone": "0.7.0",
+  "description": "Event-driven execution",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.6.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 72,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v070_event_driven.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v070_event_driven.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "workflow-engine",
+  "milestone": "0.7.0",
+  "description": "Workflow engine",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.6.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 73,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v070_workflow_engine.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v070_workflow_engine.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "permission-model-v2",
+  "milestone": "0.7.0",
+  "description": "Permission model v2 (expansion of autonomy is L3)",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.6.0"
+  ],
+  "governance_level": "L3",
+  "role": "software_engineering",
+  "priority": 74,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v070_permission_model_v2.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v070_permission_model_v2.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "human-review-queue",
+  "milestone": "0.7.0",
+  "description": "Human review queue",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.6.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 75,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v070_human_review_queue.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v070_human_review_queue.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "undoable-ops",
+  "milestone": "0.7.0",
+  "description": "Undoable operations",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.6.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 76,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v070_undoable_ops.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v070_undoable_ops.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "auditable-autonomy",
+  "milestone": "0.7.0",
+  "description": "Auditable autonomy log",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.6.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 77,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v070_auditable_autonomy.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v070_auditable_autonomy.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_permissions.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "gate-0.7.0",
+  "milestone": "0.7.0",
+  "description": "Release gate for 0.7.0",
+  "kind": "gate",
+  "depends": [
+   "task-automation",
+   "scheduler",
+   "event-driven",
+   "workflow-engine",
+   "permission-model-v2",
+   "human-review-queue",
+   "undoable-ops",
+   "auditable-autonomy"
+  ],
+  "governance_level": "L1",
+  "role": "gate",
+  "priority": 96,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [],
+  "gate": "0.7.0"
+ },
+ {
+  "id": "device-collab",
+  "milestone": "0.8.0",
+  "description": "Cross-device collaboration",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.7.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 80,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v080_device_collab.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v080_device_collab.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v046_client.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "sync-v2",
+  "milestone": "0.8.0",
+  "description": "Secure sync v2 (deletion sync, conflict UI)",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.7.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 81,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v080_sync_v2.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v080_sync_v2.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v046_client.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "app-integration",
+  "milestone": "0.8.0",
+  "description": "Application integration framework",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.7.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 82,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v080_app_integration.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v080_app_integration.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v046_client.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "ai-provider-integrations",
+  "milestone": "0.8.0",
+  "description": "AI provider integrations (external transmission is L3)",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.7.0"
+  ],
+  "governance_level": "L3",
+  "role": "software_engineering",
+  "priority": 83,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v080_ai_provider_integrations.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v080_ai_provider_integrations.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v046_client.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "platform-adapters",
+  "milestone": "0.8.0",
+  "description": "Platform adapters",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.7.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 84,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v080_platform_adapters.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v080_platform_adapters.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v046_client.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "web-mobile-ui",
+  "milestone": "0.8.0",
+  "description": "Web and mobile interfaces",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.7.0"
+  ],
+  "governance_level": "L2",
+  "role": "software_engineering",
+  "priority": 85,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v080_web_mobile_ui.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v080_web_mobile_ui.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v046_client.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "external-systems",
+  "milestone": "0.8.0",
+  "description": "Governed operations on external systems",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.7.0"
+  ],
+  "governance_level": "L3",
+  "role": "software_engineering",
+  "priority": 86,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v080_external_systems.py"
+    ],
+    "min_tests": 8
+   }
+  ],
+  "tests": [
+   "tests/test_v080_external_systems.py"
+  ],
+  "security_checks": [
+   {
+    "id": "s1",
+    "type": "tests",
+    "runner": "pytest",
+    "paths": [
+     "tests/test_v046_client.py"
+    ],
+    "min_tests": 1
+   }
+  ],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "gate-0.8.0",
+  "milestone": "0.8.0",
+  "description": "Release gate for 0.8.0",
+  "kind": "gate",
+  "depends": [
+   "device-collab",
+   "sync-v2",
+   "app-integration",
+   "ai-provider-integrations",
+   "platform-adapters",
+   "web-mobile-ui",
+   "external-systems"
+  ],
+  "governance_level": "L1",
+  "role": "gate",
+  "priority": 97,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [],
+  "gate": "0.8.0"
+ },
+ {
+  "id": "perf-baseline",
+  "milestone": "0.9.0",
+  "description": "Performance baseline: p95 < 200 ms @10k memories, startup < 5 s",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L2",
+  "role": "audit",
+  "priority": 100,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/perf_baseline.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "coverage-gate",
+  "milestone": "0.9.0",
+  "description": "Coverage >= 90% line, >= 80% branch",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L2",
+  "role": "audit",
+  "priority": 101,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/coverage_gate.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "mutation-gate",
+  "milestone": "0.9.0",
+  "description": "Mutation score >= 70% on security modules",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L2",
+  "role": "audit",
+  "priority": 102,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/mutation_gate.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "security-final",
+  "milestone": "0.9.0",
+  "description": "Final security audit + gateway review; zero CRITICAL/HIGH",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L3",
+  "role": "audit",
+  "priority": 103,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/security_final.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "human_attestation"
+  ]
+ },
+ {
+  "id": "privacy-final",
+  "milestone": "0.9.0",
+  "description": "Privacy/data-flow verification",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L2",
+  "role": "audit",
+  "priority": 104,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/privacy_final.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "a11y-audit",
+  "milestone": "0.9.0",
+  "description": "WCAG 2.2 AA audit of critical flows",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L2",
+  "role": "audit",
+  "priority": 105,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/a11y_audit.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "browser_e2e"
+  ]
+ },
+ {
+  "id": "install-repro",
+  "milestone": "0.9.0",
+  "description": "Reproducible clean install x2",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L2",
+  "role": "audit",
+  "priority": 106,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/install_repro.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "package_network"
+  ]
+ },
+ {
+  "id": "upgrade-rollback",
+  "milestone": "0.9.0",
+  "description": "Upgrade and rollback tests",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L2",
+  "role": "audit",
+  "priority": 107,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/upgrade_rollback.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "ai-independence",
+  "milestone": "0.9.0",
+  "description": "Works with local model and with no AI provider",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L2",
+  "role": "audit",
+  "priority": 108,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/ai_independence.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": []
+ },
+ {
+  "id": "restore-3os",
+  "milestone": "0.9.0",
+  "description": "Backup->restore evidence on Win/Linux/macOS",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L3",
+  "role": "audit",
+  "priority": 109,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/restore_3os.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "multi_platform",
+   "human_attestation"
+  ]
+ },
+ {
+  "id": "soak-7d",
+  "milestone": "0.9.0",
+  "description": "7-day soak test",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L3",
+  "role": "audit",
+  "priority": 110,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/soak_7d.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "human_attestation"
+  ]
+ },
+ {
+  "id": "real-scenarios",
+  "milestone": "0.9.0",
+  "description": "10 real-use scenarios executed",
+  "kind": "engineering",
+  "depends": [
+   "gate-0.8.0"
+  ],
+  "governance_level": "L3",
+  "role": "audit",
+  "priority": 111,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [
+   {
+    "id": "c1",
+    "type": "command",
+    "argv": [
+     "python3",
+     "development/measure/real_scenarios.py"
+    ],
+    "timeout_s": 3600
+   }
+  ],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [
+   "human_attestation"
+  ]
+ },
+ {
+  "id": "gate-0.9.0",
+  "milestone": "0.9.0",
+  "description": "Release candidate gate",
+  "kind": "gate",
+  "depends": [
+   "perf-baseline",
+   "coverage-gate",
+   "security-final",
+   "a11y-audit",
+   "install-repro",
+   "upgrade-rollback",
+   "gate-0.8.0"
+  ],
+  "governance_level": "L1",
+  "role": "gate",
+  "priority": 110,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [],
+  "gate": "0.9.0"
+ },
+ {
+  "id": "stable",
+  "milestone": "1.0.0",
+  "description": "Stable Personal Intelligence Node: local release eligibility (publication stays an L3 human act)",
+  "kind": "gate",
+  "depends": [
+   "gate-0.9.0",
+   "perf-baseline",
+   "coverage-gate",
+   "mutation-gate",
+   "security-final",
+   "privacy-final",
+   "a11y-audit",
+   "install-repro",
+   "upgrade-rollback",
+   "ai-independence",
+   "restore-3os",
+   "soak-7d",
+   "real-scenarios",
+   "gate-0.5.0"
+  ],
+  "governance_level": "L1",
+  "role": "gate",
+  "priority": 120,
+  "capabilities": [],
+  "budget": {
+   "timeout_s": 900,
+   "max_ai_calls": 6,
+   "max_repairs": 3,
+   "max_tokens": 60000
+  },
+  "acceptance": [],
+  "tests": [],
+  "security_checks": [],
+  "rollback": "git: discard branch ahc/<id>; no data migration",
+  "requires_env": [],
+  "gate": "1.0.0"
+ }
+]
