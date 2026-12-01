@@ -1,0 +1,10 @@
+# 0.3.1.1 Security Hardening (preview)
+Base ZIP SHA256: 5e0f612d28b31ebf1a1ff7f213ce9dadb4539838555a52e1080187395b2e45a0.
+
+Vault: atomic private file replacement with fsync, POSIX ownership/mode and regular-file/link checks. Windows ACL checks remain best effort. Existing raw 32-byte vault supported. Owner-only POST /v1/devices/rotate-vault with {"confirmation":"ROTATE:VAULT"} rotates the wrapping key, rewraps identity and inbox in a transaction; identity and pairing unchanged. Old keys retained (max 128) to survive interrupted rotation; not compromise recovery or secure key erasure. Protect the entire data directory with OS disk encryption. Do not copy vault into shared backups. No hardware keystore.
+
+Inbox: AES-GCM with fresh nonce and authenticated message/sender/source/version metadata. Legacy plaintext rows encrypted at database initialization; historical WAL, backups and disk remnants not guaranteed erased. Existing local memory copies remain plaintext. Purge retains replay metadata. No full database encryption.
+
+Restore: offline only. Stage migrations, revoke peers, remove identity, clear inbox payloads and append audit before atomic replacement. Previous DB copied and synced before swap. Old anchor archived after swap; interrupted anchor handling may require manual recovery. IMPORTANT: restoring now discards all inbox payloads in restored DB (including pending ones), retaining metadata; previous database and original backup retained. Export needed content before restore. No protection against manual rollback of entire directory. Server must be stopped; existing in-use check is not a process-wide lock. No power-loss or Windows validation. No network access enabled.
+
+Tests: baseline 174 + 56 subtests; final 189 + 56 subtests (7 new methods and 8 inherited device tests); JS 15. Failure injection is not a real power loss. First run failed three version/route expectation tests, updated for new version/endpoint. No browser or physical device tests. Review targeted distributed.py, backup.py, db.py, vault and API wiring, not independent audit.

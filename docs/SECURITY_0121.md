@@ -1,0 +1,8 @@
+# 0.1.2.1 incremental reliability release
+
+Source: supplied 0.1.2 ZIP. Baseline: 97 tests and 56 subtests passed.
+Changes: existing local audit checkpoints advance after 100 audit events on ordinary writes; export forces a checkpoint even through the service interface; startup performs full chain verification. Restore archives the previous checkpoint alongside the previous database, records the previous audit head in the new restore event, and establishes a new checkpoint for a valid restored chain. Previous DB filenames include a random suffix. Uvicorn does not trust proxy headers by default.
+
+Limits: checkpoint updates occur after commit, so a checkpoint failure may be reported after data has already committed; inspect state before retrying. A checkpoint is not independently trusted, can be removed or rewritten by an attacker with filesystem access, and is not a signature. Restore links branches, not a single continuous chain; it still requires an offline trusted local operator and retains old credentials in the restored snapshot. Rotate credentials after restore. Restore crash atomicity and process-wide exclusion remain incomplete. Existing legacy databases without a checkpoint get one on API startup or export, not every CLI write. No JSON import or purge shipped: the existing confirmation enum lacks an unconfirmed human-import state, and append-only history, backups and SQLite remnants make a complete erasure guarantee impossible. Encryption at rest, independent audit anchor, TLS remote access, and real Windows/macOS/ARM testing remain outstanding. Local development only.
+
+Tests: see TEST_0121.log. Previous reports are historical, not current execution evidence.

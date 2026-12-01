@@ -1,0 +1,12 @@
+# 0.4.1 Integrated Reliability & Governance
+
+Input: Claude 0.4.0 archive, SHA-256 verified against supplied checksum. Linux Python 3.13, genuine FastAPI 0.128.2. Baseline 258 + 56 subtests. Final 265 + 56; Node 22/22. Browser launch succeeded but navigation blocked by administrator policy; no browser E2E result. No live AI or external calls.
+
+Source audit and changes:
+- workflows.derive previously committed records before links. Database.write now supports same-instance, same-thread nested savepoints; reads see the outer transaction. Derive and final persistence of AI suggestions/reviews are atomic, including success audit events. Inference is outside the transaction. On rollback, generic failure audit is written separately; nested denial details may roll back. Post-commit anchor failure can still report failure after commit.
+- Migration 0010 adds append-only ai_attempts. Reserve in a serialized write before inference; count attempts plus legacy runs without reservations. UTC daily budget; failures and interrupted attempts consume quota, invalid agent specs rejected before reservation. Dashboard reflects attempts. This budget covers delegated review/task suggestions only, not standalone chat/orchestration; restore can roll back counters. No cross-process concurrency cap beyond daily quota.
+- Re-read source or decision intelligence before persisting AI output; reject changed snapshots. This is not a guarantee against changes during model execution or restore to identical snapshots. Local runtime is trusted and may itself forward data.
+- AI cannot reactivate a human-revoked link. Existing owner-only, clearance and proposal rules retained. Capability metadata no longer advertises disabled OpenAPI endpoint; bundled docs/API.md is the contract.
+- New tests: injected derive and suggestion rollback, parallel quota, failed inference quota, revoked link, stale source, protocol metadata. Existing migration/version assertions updated. Initial Python and JS failures were stale assertions, corrected.
+- L1/L2 decisions: conservative failed-attempt accounting, nested transaction mechanism, reject stale results rather than silently merge. No L3 approval claimed. No public network access, publication or financial commitments.
+- Remaining: full DB encryption, OS vault, restore/anchor crash atomicity, distributed non-memory records, cross-platform validation, actual browser E2E and live model tests. Audit chain is not independent trust anchor. This is a targeted source review, not a comprehensive security certification.

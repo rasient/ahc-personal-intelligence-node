@@ -1,0 +1,24 @@
+# 0.4.3 Universal Secure Client Access (experimental)
+
+Separate opt-in HTTPS gateway, not a remote exposure of the local FastAPI application. Local API, AI, device sync and PWA remain unchanged. No automatic listener, port forwarding, cloud service or paid calls. Migration 0012 adds hashed client sessions. Each session is a one-hour bearer credential bound to a single private IPv4 source and one resource (memory/task/project/decision), sensitivity 0 only. It covers current AND future matching records, up to 20 newest per request, not individual record consent. Only confirmed nonconstitutional memories and confirmed tasks are returned; constitutional decisions excluded. No linked IDs, historical versions, audit export, writes, AI calls, approval, administration or credential delegation. No owner token accepted remotely. Session issue, list, revoke require local owner token and admin grant. Successful reads audit session ID and scope, not content or token. Restore and owner token recovery/rotation/revocation revoke all sessions. Existing sessions can survive listener restart until expiry; revoke before changing network. A stolen token on the allowed IP can be replayed until expiry/revocation; IP is not cryptographic device identity. No automatic renewal, no client certificate, no remote logout endpoint. Client token printed once: use a private terminal and secure out-of-band transfer, never paste into chat or logs.
+
+## Setup (example private addresses; replace with actual values)
+
+Install with Python >=3.11 and `pip install -e .` as usual. Obtain a TLS server certificate with the exact private server IP in its subjectAltName, signed by a CA already trusted by the intended client, or a dedicated private CA whose public certificate is securely provisioned to the client. Do not bypass certificate warnings. Keep the server private key private (POSIX mode 0600; Windows restrictive ACL). No CA installation is performed by AHC. Verify the IP and certificate through a trusted channel. Use a private LAN/VPN and firewall allowing only the selected client; do not forward ports or expose via public proxy. TLS 1.3 required.
+
+On the node, run locally (owner token entered via hidden prompt):
+
+```
+ahc-node client-issue --peer 192.168.1.25 --resource task --confirmation ALLOW:192.168.1.25:task:0
+ahc-node listen-client --host 192.168.1.10 --port 8767 --peer 192.168.1.25 --cert server.pem --key server-key.pem --confirmation LISTEN-CLIENT:192.168.1.10:8767:192.168.1.25
+```
+
+Open `https://192.168.1.10:8767/` on the authorized client after validating trust. Enter only the `client_` token and choose its scope. Clear when finished. Browser page uses no storage or service worker; token is in input memory, response is text-only. Browser extensions/OS can still access displayed data. API clients use GET `/v1/client/task` with `Authorization: Bearer client_...`; analogous memory/project/decision paths. Exact Host including port required. No CORS, no proxy headers, no redirects, no public DNS requirement. Local commands `ahc-node client-list` and `ahc-node client-revoke SESSION_ID` manage sessions; Ctrl-C stops listener. Revocation does not erase already delivered data or interrupt a response already authorized. Stop all services before restore.
+
+## Platform status
+
+Linux x86-64 Python 3.13 tested with actual TLS 1.3 loopback and certificate verification, not physical LAN. Windows/macOS/Linux ARM node support remains unvalidated; standard-library HTTPS implementation has no new dependencies. Android/iOS/iPadOS/ChromeOS/desktop browsers are intended clients where TLS trust and private IPv4 connectivity work; no actual device validation, no native app, no remote PWA installation/offline support. Wearables/edge/IoT may use the small read-only JSON protocol if TLS 1.3 and trust validation are available; XR/robotics adapters remain future work. No IPv6, public network, multi-peer listener, full remote dashboard or write access. Single-threaded server, 30 requests/minute token bucket per listener, 15s socket cutoff, 5s idle timeout; DB work may outlast socket deadline. No distributed denial-of-service protection. Audit denials are not individually recorded on this gateway. Session table history is retained. Existing database at-rest and restore/anchor limitations remain. Certificate trust provisioning and actual browser E2E not tested. This is not a security certification.
+
+## Governance
+
+L1/L2 decisions: separate read-only listener, one resource per session, sensitivity zero, one-hour lifetime, source IP restriction, explicit owner authorization, no automatic external access. No constitutional rule changed; no human confirmation forged. Scope authorization is explicit and does not imply permission to transfer sensitive data. The owner must review classification and network trust before issuing a session.

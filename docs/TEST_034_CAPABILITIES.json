@@ -1,0 +1,33 @@
+{
+  "protocol": {
+    "major": 1,
+    "minor": 0,
+    "transport": "local-http-json",
+    "schema": "/openapi.json",
+    "auth": "bearer"
+  },
+  "node_version": "0.3.4",
+  "runtime": {
+    "family": "linux",
+    "architecture": "x86_64",
+    "pointer_bits": 64,
+    "lock_backend": "flock",
+    "fts5": true,
+    "logical_cpus": 5,
+    "gpu": "not_probed"
+  },
+  "interfaces": {
+    "web": "implemented",
+    "native_mobile": "planned",
+    "wearables": "planned",
+    "xr": "planned",
+    "robotics": "planned",
+    "iot": "planned"
+  },
+  "policy": {
+    "admin_remote": false,
+    "sync_default_enabled": false,
+    "external_ai_default_enabled": false,
+    "capabilities_grant_permissions": false
+  }
+}

@@ -1,0 +1,4 @@
+# Next automatically executable tasks (after this run; see `python development/run.py status` for the live list)
+Unblocked by *environment* (run on the Windows 11 notebook after `pip install -e .[dev]`): `real-fastapi-regression`, then `cipher-adapter` once SQLCipher bindings are installed (L2), `keystore-windows` (needs `windows_host` + an adapter written by the engineering loop), `docker-build` / `docker-smoke` (Docker Desktop).
+Unblocked by *a provider*: any engineering task whose acceptance test file does not exist yet (0.5.0 cipher/keystore tasks, all 0.6.0+ tasks): configure Ollama/llama.cpp locally (free) or answer a manual handoff.
+Waiting for a *human (L3)*: `lockfile-hashes` (network installs), `sec-high-closed`, `ci-remote-matrix`, `permission-model-v2`, `ai-provider-integrations`, `external-systems`, and every `human_attestation` task.

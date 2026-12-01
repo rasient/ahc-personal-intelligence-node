@@ -1,0 +1,8 @@
+# 0.4.5 Privacy & Beta Readiness (developer preview)
+
+- Fixed stale frontend cache-version assertion by deriving expected version from pyproject.
+- Undo now refuses decisions with followups, in addition to options/reviews. Other prior limitations remain.
+- Optional Ed25519 proof-of-possession sessions: `client-issue --public-key HEX` (32-byte raw public key, lowercase hex); confirmation `ALLOW:IP:RESOURCE:0:HEX`. Existing bearer-only sessions remain compatible. Client must verify HTTPS certificate, GET `/v1/challenge/RESOURCE` with bearer token, sign ASCII `AHC-client-read-v1:SESSION:RESOURCE:NONCE` with private key, GET `/v1/client/RESOURCE` with bearer and `X-AHC-Nonce`, `X-AHC-Signature` (lowercase hex). Nonce expires after 60 seconds, replaced by next challenge, consumed in read transaction. Browser UI remains bearer-only; no hardware attestation or key storage. Token holder can invalidate pending challenges. Never transmit private key.
+- Restore clears challenges and preserves bundle high-water marks for peers present in both databases; all restored peers and sessions revoked. Does not protect against arbitrary disk rollback or new identity pairing. Anchor writes use fsync and atomic replacement; DB and anchor still not a single atomic unit. No power-loss injection validation.
+- SQLCipher and keyring unavailable in build environment; no full database encryption or OS keychain implementation. Use OS disk encryption where available. No external network or AI calls. No new dependency. No platform/browser validation.
+- Tests: see logs; only completed runs count. Not a security certification or production-ready release.
