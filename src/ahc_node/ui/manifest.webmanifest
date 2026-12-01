@@ -1,0 +1,11 @@
+{
+  "name": "AHC Personal Intelligence Node",
+  "short_name": "AHC Node",
+  "description": "Local-first personal memory & decision node (developer preview)",
+  "start_url": "/ui/",
+  "scope": "/ui/",
+  "display": "standalone",
+  "background_color": "#101418",
+  "theme_color": "#1f4e79",
+  "icons": [{"src": "/ui/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}

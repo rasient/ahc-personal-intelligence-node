@@ -1,0 +1,15 @@
+ALTER TABLE memories ADD COLUMN memory_type TEXT NOT NULL DEFAULT 'UNKNOWN' CHECK (memory_type IN ('UNKNOWN','HUMAN_CLAIM','AI_INFERENCE','VERIFIED_FACT'));
+ALTER TABLE memories ADD COLUMN source TEXT NOT NULL DEFAULT 'legacy';
+ALTER TABLE memories ADD COLUMN provenance_json TEXT NOT NULL DEFAULT '{}' CHECK (json_valid(provenance_json) AND json_type(provenance_json)='object');
+ALTER TABLE memories ADD COLUMN confidence REAL CHECK (confidence BETWEEN 0 AND 1);
+ALTER TABLE memories ADD COLUMN valid_from TEXT;
+ALTER TABLE memories ADD COLUMN valid_until TEXT;
+ALTER TABLE memory_versions ADD COLUMN memory_type TEXT NOT NULL DEFAULT 'UNKNOWN' CHECK (memory_type IN ('UNKNOWN','HUMAN_CLAIM','AI_INFERENCE','VERIFIED_FACT'));
+ALTER TABLE memory_versions ADD COLUMN source TEXT NOT NULL DEFAULT 'legacy';
+ALTER TABLE memory_versions ADD COLUMN provenance_json TEXT NOT NULL DEFAULT '{}' CHECK (json_valid(provenance_json) AND json_type(provenance_json)='object');
+ALTER TABLE memory_versions ADD COLUMN confidence REAL CHECK (confidence BETWEEN 0 AND 1);
+ALTER TABLE memory_versions ADD COLUMN valid_from TEXT;
+ALTER TABLE memory_versions ADD COLUMN valid_until TEXT;
+CREATE INDEX idx_memory_type ON memories(memory_type);
+CREATE TRIGGER fact_insert_guard BEFORE INSERT ON memories WHEN NEW.memory_type='VERIFIED_FACT' AND (NEW.confirmation_status!='HUMAN_CONFIRMED' OR COALESCE(json_array_length(NEW.provenance_json,'$.evidence_refs'),0)=0) BEGIN SELECT RAISE(ABORT,'fact requires human confirmation and evidence'); END;
+CREATE TRIGGER fact_update_guard BEFORE UPDATE ON memories WHEN NEW.memory_type='VERIFIED_FACT' AND (NEW.confirmation_status!='HUMAN_CONFIRMED' OR COALESCE(json_array_length(NEW.provenance_json,'$.evidence_refs'),0)=0) BEGIN SELECT RAISE(ABORT,'fact requires human confirmation and evidence'); END;
